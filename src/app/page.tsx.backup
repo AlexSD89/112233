@@ -1,0 +1,306 @@
+// Copyright (c) 2025 Bytedance Ltd. and/or its affiliates
+// SPDX-License-Identifier: MIT
+
+"use client";
+
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronRight, Sparkles, TrendingUp, Users, Target, Clock, CheckCircle, ArrowLeft, MessageCircle } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+
+import { FlickeringGrid } from "~/components/magicui/flickering-grid";
+import { Button } from "~/components/ui/button";
+import { ZhilinkLogo } from "~/components/zhilink-logo";
+import { env } from "~/env";
+
+// 和谐统一的设计色彩体系
+const COLORS = {
+  // 深空背景 - 与主页保持一致
+  deepSpace: '#111827', // 静谧深蓝灰
+  panelBg: 'rgba(30, 41, 59, 0.6)', // 玻璃拟态面板
+  
+  // 主色调 - 优雅的蓝色系
+  accentInteractive: '#3B82F6', // 舒适蓝
+  brandGradient: 'linear-gradient(90deg, #3B82F6, #22D3EE)', // 蓝到青的渐变
+  
+  // 强调色 - 用于重要元素
+  accentWarm: '#F59E0B', // 温暖琥珀色
+  accentSuccess: '#10B981', // 成功绿色
+  
+  // 文本色彩
+  textPrimary: '#E1E7EF', // 柔和白
+  textSecondary: '#9CA3AF', // 中性灰
+  
+  // 卡片色彩
+  cardBg: 'rgba(255, 255, 255, 0.03)', // 微妙的卡片背景
+  cardBorder: 'rgba(255, 255, 255, 0.1)', // 卡片边框
+  cardHover: 'rgba(59, 130, 246, 0.1)', // 悬停时的蓝色光晕
+  
+  // 整体氛围
+  glassBlur: '10px'
+};
+
+// 加载动画组件
+function LoadingAnimation() {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+    >
+      <div className="text-center">
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+          className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full mx-auto mb-4"
+        />
+        <div className="text-white text-lg font-medium mb-2">正在准备AI专家团队...</div>
+        <div className="text-gray-400 text-sm">请稍候，我们正在为您配置最适合的AI顾问</div>
+      </div>
+    </motion.div>
+  );
+}
+
+// 欢迎幕布组件 - 三位一体设计哲学
+function WelcomeCurtain({ onStartConsultation }: { onStartConsultation: () => void }) {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [isHovering, setIsHovering] = useState(false);
+  
+  const questions = [
+    "如何将我们的客户服务效率提升300%？",
+    "我们想优化销售流程，有什么AI解决方案？",
+    "如何用AI降低我们的运营成本？",
+    "我们想实现数字化转型，有什么建议？"
+  ];
+
+  // 自动循环播放问题
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentQuestion((prev) => (prev + 1) % questions.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [questions.length]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0, y: -50 }}
+      transition={{ duration: 1.2, ease: "easeInOut" }}
+      className="fixed inset-0 z-50 flex flex-col"
+      style={{ background: `linear-gradient(135deg, ${COLORS.deepSpace} 0%, #0A1420 50%, ${COLORS.deepSpace} 100%)` }}
+    >
+      {/* 背景辉光 - 舒适蓝粒子构成 */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-blue-900/10 to-transparent"></div>
+        <FlickeringGrid
+          id="zhilink-hero-bg"
+          className="absolute inset-0 z-0 [mask-image:radial-gradient(800px_circle_at_center,white,transparent)]"
+          squareSize={6}
+          gridGap={8}
+          color={COLORS.accentInteractive}
+          maxOpacity={0.08}
+          flickerChance={0.05}
+        />
+      </div>
+
+      {/* 顶部导航栏 */}
+      <header className="relative z-10 flex h-16 w-full items-center justify-between px-8 border-b border-white/10">
+        <ZhilinkLogo size="md" showText={true} />
+        <nav className="flex items-center space-x-8 text-sm">
+          <Link href="/product" className="text-gray-300 hover:text-white transition-colors duration-300">
+            智链市场
+          </Link>
+          <Link href="/supplier" className="text-gray-300 hover:text-white transition-colors duration-300">
+            成为AI供应商
+          </Link>
+          <Link href="/partner" className="text-gray-300 hover:text-white transition-colors duration-300">
+            成为分销伙伴
+          </Link>
+          <div className="flex items-center space-x-4">
+            <Link href="/login" className="text-gray-300 hover:text-white transition-colors duration-300">
+              登录
+            </Link>
+            <Button size="sm" className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white">
+              注册
+            </Button>
+          </div>
+        </nav>
+      </header>
+
+      {/* 主要内容区域 */}
+      <main className="flex-1 flex items-center justify-center px-8">
+        <div className="text-center max-w-4xl">
+          {/* 主标题 */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+            className="mb-8"
+          >
+            <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
+              <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-600 bg-clip-text text-transparent">
+                智链平台
+              </span>
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-300 mb-4">
+              为您的企业配置AI劳动力
+            </p>
+            <p className="text-lg text-gray-400">
+              专业的AI解决方案推荐平台，帮助企业主找到最适合的AI工具和服务
+            </p>
+          </motion.div>
+
+          {/* 动态问题展示 */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.5 }}
+            className="mb-12 p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10"
+          >
+            <div className="flex items-center justify-center space-x-2 mb-4">
+              <Sparkles className="w-5 h-5 text-blue-400" />
+              <span className="text-sm text-gray-400">AI专家团队正在思考</span>
+            </div>
+            <motion.div
+              key={currentQuestion}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="text-lg text-white font-medium"
+            >
+              {questions[currentQuestion]}
+            </motion.div>
+          </motion.div>
+
+          {/* 行动按钮 */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.8 }}
+            className="flex items-center justify-center space-x-6 relative z-10"
+          >
+            <Button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('按钮被点击');
+                onStartConsultation();
+              }}
+              onMouseEnter={() => setIsHovering(true)}
+              onMouseLeave={() => setIsHovering(false)}
+              className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white px-8 py-4 text-lg font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl cursor-pointer relative z-20"
+            >
+              <motion.div
+                animate={{ x: isHovering ? 5 : 0 }}
+                transition={{ duration: 0.2 }}
+                className="flex items-center space-x-2"
+              >
+                <span>开始AI咨询之旅</span>
+                <ChevronRight className="w-5 h-5" />
+              </motion.div>
+            </Button>
+            
+            <Button
+              variant="outline"
+              className="border-white/20 text-white hover:bg-white/10 px-8 py-4 text-lg font-semibold rounded-xl transition-all duration-300"
+            >
+              了解更多
+            </Button>
+          </motion.div>
+
+          {/* 特性展示 */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 1 }}
+            className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8"
+          >
+            {[
+              {
+                icon: <Users className="w-8 h-8 text-blue-400" />,
+                title: "AI专家团队",
+                description: "专业的AI顾问团队，为您提供定制化解决方案"
+              },
+              {
+                icon: <Target className="w-8 h-8 text-green-400" />,
+                title: "智能推荐",
+                description: "基于您的需求，智能匹配最适合的AI工具"
+              },
+              {
+                icon: <TrendingUp className="w-8 h-8 text-purple-400" />,
+                title: "ROI优化",
+                description: "确保您的AI投资获得最大回报"
+              }
+            ].map((feature, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 1.2 + index * 0.1 }}
+                className="text-center p-6 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-blue-500/30 transition-all duration-300"
+              >
+                <div className="flex justify-center mb-4">
+                  {feature.icon}
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">{feature.title}</h3>
+                <p className="text-gray-400">{feature.description}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </main>
+    </motion.div>
+  );
+}
+
+// 主页面组件 - 混合方案实现
+export default function HomePage() {
+  const [currentStage, setCurrentStage] = useState<'welcome' | 'loading'>('welcome');
+  const router = useRouter();
+
+  const handleStartConsultation = () => {
+    console.log('开始咨询之旅被点击');
+    setCurrentStage('loading');
+    
+    // 模拟预加载过程
+    setTimeout(() => {
+      console.log('跳转到聊天页面');
+      try {
+        router.push('/chat');
+      } catch (error) {
+        console.error('路由跳转失败:', error);
+        // 备用方案：直接跳转
+        window.location.href = '/chat';
+      }
+    }, 2000);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900">
+      <AnimatePresence mode="wait">
+        {currentStage === 'welcome' ? (
+          <motion.div
+            key="welcome"
+            initial={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -50 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+          >
+            <WelcomeCurtain onStartConsultation={handleStartConsultation} />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="loading"
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+          >
+            <LoadingAnimation />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

@@ -1,0 +1,440 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --animate-fade-in: fade-in 1s;
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
+  @keyframes spotlight {
+    0% {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-app: var(--app-background);
+  --color-brand: var(--brand);
+  --animate-aurora: aurora 8s ease-in-out infinite alternate;
+  @keyframes aurora {
+    0% {
+      background-position: 0% 50%;
+      transform: rotate(-5deg) scale(0.9);
+    }
+    25% {
+      background-position: 50% 100%;
+      transform: rotate(5deg) scale(1.1);
+    }
+    50% {
+      background-position: 100% 50%;
+      transform: rotate(-3deg) scale(0.95);
+    }
+    75% {
+      background-position: 50% 0%;
+      transform: rotate(3deg) scale(1.05);
+    }
+    100% {
+      background-position: 0% 50%;
+      transform: rotate(-5deg) scale(0.9);
+    }
+  }
+  --animate-shine: shine var(--duration) infinite linear;
+  @keyframes shine {
+    0% {
+      background-position: 0% 0%;
+    }
+    50% {
+      background-position: 100% 100%;
+    }
+    to {
+      background-position: 0% 0%;
+    }
+  }
+
+  /* === 现代灰色科技风专用动画效果 === */
+  --animate-slate-pulse: slate-pulse 2s ease-in-out infinite;
+  @keyframes slate-pulse {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(34, 211, 238, 0.5);
+      transform: scale(1.02);
+    }
+  }
+
+  --animate-slate-glow: slate-glow 3s ease-in-out infinite;
+  @keyframes slate-glow {
+    0%, 100% {
+      filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.3));
+    }
+    50% {
+      filter: drop-shadow(0 0 20px rgba(34, 211, 238, 0.6));
+    }
+  }
+
+  --animate-slate-float: slate-float 4s ease-in-out infinite;
+  @keyframes slate-float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  --animate-data-stream: data-stream 2s linear infinite;
+  @keyframes data-stream {
+    0% {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.9);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(-5px) scale(1);
+    }
+    70% {
+      opacity: 1;
+      transform: translateY(5px) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(20px) scale(0.9);
+    }
+  }
+
+  --animate-glass-shimmer: glass-shimmer 2s linear infinite;
+  @keyframes glass-shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
+
+:root {
+  --radius: 0.625rem;
+  
+  /* === 现代灰色科技风 - 浅色模式（备用） === */
+  --app-background: #f8fafc;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  
+  /* Slate 灰色主色调 - 基于现代灰色系 */
+  --primary: #475569; /* Slate-600 主色 */
+  --primary-foreground: #f1f5f9;
+  
+  --secondary: #e2e8f0; /* Slate-200 次要色 */
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #22d3ee; /* 青色强调色 */
+  --accent-foreground: #0f172a;
+  --destructive: #ef4444;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #22d3ee; /* 青色聚焦环 */
+  
+  /* 现代灰色图表色系 */
+  --chart-1: #22d3ee; /* 青色 */
+  --chart-2: #3b82f6; /* 蓝色 */
+  --chart-3: #8b5cf6; /* 紫色 */
+  --chart-4: #10b981; /* 绿色 */
+  --chart-5: #f59e0b; /* 黄色 */
+  
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #475569;
+  --sidebar-primary-foreground: #f1f5f9;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #22d3ee;
+  --brand: #22d3ee; /* 青色品牌色 */
+
+  --novel-highlight-default: #ffffff;
+  --novel-highlight-purple: #f6f3f8;
+  --novel-highlight-red: #fdebeb;
+  --novel-highlight-yellow: #fbf4a2;
+  --novel-highlight-blue: #c1ecf9;
+  --novel-highlight-green: #acf79f;
+  --novel-highlight-orange: #faebdd;
+  --novel-highlight-pink: #faf1f5;
+  --novel-highlight-gray: #f1f1ef;
+}
+
+.dark {
+  /* === 现代灰色科技风 - 主要深色模式 === */
+  /* 深空背景色系 - 基于 Slate 深色系 */
+  --background: #05080e; /* 极深蓝黑背景 */
+  --app-background: var(--background);
+  --foreground: #f1f5f9; /* 高对比度浅色文字 */
+  
+  /* 卡片和弹窗 */
+  --card: #0f172a; /* Slate-900 卡片 */
+  --card-foreground: #f1f5f9;
+  --popover: #1e293b; /* Slate-800 弹窗 */
+  --popover-foreground: #f1f5f9;
+  
+  /* Slate 灰色主色调 - 深色模式优化 */
+  --primary: #22d3ee; /* 青色主色 */
+  --primary-foreground: #0f172a;
+  
+  /* 次要色调 - Slate 深色变体 */
+  --secondary: #334155; /* Slate-700 次要色 */
+  --secondary-foreground: #f1f5f9;
+  
+  /* 静音色和强调色 */
+  --muted: #1e293b; /* Slate-800 */
+  --muted-foreground: #94a3b8; /* Slate-400 */
+  --accent: #22d3ee; /* 青色强调色 */
+  --accent-foreground: #0f172a;
+  
+  /* 状态色 */
+  --destructive: #f87171;
+  
+  /* 边框和输入框 - 现代灰色系 */
+  --border: rgba(100, 116, 139, 0.3); /* Slate 半透明边框 */
+  --input: rgba(100, 116, 139, 0.2); /* Slate 半透明输入框 */
+  --ring: #22d3ee; /* 青色聚焦环 */
+  
+  /* 现代灰色图表色系 - 深色模式优化 */
+  --chart-1: #22d3ee; /* 青色 */
+  --chart-2: #60a5fa; /* 亮蓝色 */
+  --chart-3: #a78bfa; /* 亮紫色 */
+  --chart-4: #34d399; /* 亮绿色 */
+  --chart-5: #fbbf24; /* 亮黄色 */
+  
+  /* 侧边栏 - 现代灰色深色科技风 */
+  --sidebar: #0f172a; /* Slate-900 侧边栏 */
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #22d3ee; /* 青色主色 */
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #1e293b; /* Slate-800 */
+  --sidebar-accent-foreground: #f1f5f9;
+  --sidebar-border: rgba(100, 116, 139, 0.2); /* Slate 边框 */
+  --sidebar-ring: #22d3ee;
+  
+  --brand: #22d3ee; /* 青色品牌色 */
+
+  --novel-highlight-default: #000000;
+  --novel-highlight-purple: #3f2c4b;
+  --novel-highlight-red: #5c1a1a;
+  --novel-highlight-yellow: #5c4b1a;
+  --novel-highlight-blue: #1a3d5c;
+  --novel-highlight-green: #1a5c20;
+  --novel-highlight-orange: #5c3a1a;
+  --novel-highlight-pink: #5c1a3a;
+  --novel-highlight-gray: #3a3a3a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* === 现代灰色科技风实用样式类 === */
+@layer utilities {
+  /* 现代灰色发光效果 */
+  .slate-glow {
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+  }
+  
+  .slate-glow-strong {
+    box-shadow: 0 0 40px rgba(34, 211, 238, 0.5);
+  }
+  
+  /* 现代灰色渐变背景 */
+  .slate-gradient {
+    background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+  }
+  
+  .accent-gradient {
+    background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+  }
+  
+  /* 现代灰色边框 */
+  .slate-border {
+    border-color: rgba(100, 116, 139, 0.3);
+  }
+  
+  .slate-border-solid {
+    border-color: #64748b;
+  }
+  
+  .accent-border {
+    border-color: #22d3ee;
+  }
+  
+  /* 现代灰色文字 */
+  .slate-text {
+    color: #f1f5f9;
+  }
+  
+  .slate-text-muted {
+    color: #94a3b8;
+  }
+  
+  .accent-text {
+    color: #22d3ee;
+  }
+  
+  /* 深空背景 */
+  .space-bg {
+    background: #05080e;
+  }
+  
+  .space-bg-lighter {
+    background: #0f172a;
+  }
+  
+  .space-bg-medium {
+    background: #1e293b;
+  }
+  
+  /* 玻璃拟态效果 - 现代灰色风格 */
+  .glass-slate {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    backdrop-filter: blur(20px);
+  }
+  
+  /* 现代灰色按钮效果 */
+  .btn-slate {
+    background: #22d3ee;
+    color: #0f172a;
+    border: 1px solid #22d3ee;
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+    transition: all 0.3s ease;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+  }
+  
+  .btn-slate:hover {
+    background: #06b6d4;
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.5);
+    transform: translateY(-2px);
+  }
+  
+  .btn-slate-ghost {
+    background: transparent;
+    color: #22d3ee;
+    border: 1px solid rgba(34, 211, 238, 0.5);
+  }
+  
+  .btn-slate-ghost:hover {
+    background: rgba(34, 211, 238, 0.1);
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+  }
+  
+  /* 数据流动画效果 */
+  .data-stream-slate {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .data-stream-slate::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.5), transparent);
+    animation: data-stream 2s linear infinite;
+  }
+  
+  /* 卡片样式 */
+  .card-slate {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(100, 116, 139, 0.3);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.25s ease;
+  }
+  
+  .card-slate:hover {
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow: 0 20px 25px rgba(0, 0, 0, 0.25), 0 0 20px rgba(34, 211, 238, 0.3);
+    transform: translateY(-2px);
+  }
+}
+
+input,
+textarea {
+  outline: none;
+}
+
+[role="button"],
+button {
+  cursor: pointer;
+}
